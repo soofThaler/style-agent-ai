@@ -2,7 +2,9 @@
     "name": "northwind-rest-api",
     "version": "1.0.0",
     "scripts": {
-        "start": "nodemon --exec ts-node src/app.ts --quiet"
+        "start": "nodemon --exec ts-node src/app.ts --quiet",
+        "build": "tsc",
+        "start:prod": "node dist/app.js"
     },
     "author": "John Bryce",
     "devDependencies": {
@@ -19,6 +21,8 @@
         "cors": "^2.8.5",
         "dotenv": "^17.2.3",
         "express": "^5.2.1",
+        "express-rate-limit": "^8.7.5",
+        "helmet": "^8.3.0",
         "joi": "^18.0.2",
         "mysql2": "^3.15.3"
     }

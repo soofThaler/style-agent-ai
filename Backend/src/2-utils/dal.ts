@@ -7,8 +7,11 @@ class Dal {
         host: appConfig.mysqlHost,
         user: appConfig.mysqlUser,
         password: appConfig.mysqlPassword,
-        database: appConfig.mysqlDatabase
+        database: appConfig.mysqlDatabase,
+        port: appConfig.mysqlPort,
+        ...(appConfig.mysqlSsl ? { ssl: { rejectUnauthorized: false } } : {})
     };
+    
 
     private readonly connection = mysql2.createPool(this.options);
 
